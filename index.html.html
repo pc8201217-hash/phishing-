@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard - Learn About Phishing Attacks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+ @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4fc3f7, #a855f7);
+  width: 0%;
+  z-index: 1000;
+  transition: width 0.2s ease;
+}
+
+header {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 1rem 5%;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h1 {
+  color: #4fc3f7;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #4fc3f7;
+}
+
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, #1e293b 0%, #0f172a 50%, #020617 100%);
+  z-index: -1;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%231e293b" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+  animation: moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50px, -50px); }
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #4fc3f7, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+}
+
+.hero button {
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #4fc3f7, #3b82f6);
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(79, 195, 247, 0.6);
+}
+
+.content {
+  padding: 4rem 5%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.content.alt {
+  background: #1e293b;
+  border-radius: 20px;
+  margin: 2rem auto;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #f1f5f9;
+  font-size: 2rem;
+}
+
+h2 i {
+  color: #4fc3f7;
+  margin-right: 0.5rem;
+}
+
+.card-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1e293b;
+  padding: 2rem;
+  border-radius: 16px;
+  flex: 1;
+  min-width: 250px;
+  border: 1px solid #334155;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(79, 195, 247, 0.2);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: #4fc3f7;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.type-card {
+  background: #0f172a;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  transition: all 0.3s;
+}
+
+.type-card:hover {
+  border-color: #4fc3f7;
+  transform: scale(1.03);
+}
+
+.type-icon {
+  font-size: 2rem;
+  color: #a855f7;
+  margin-bottom: 1rem;
+}
+
+.checklist {
+  margin: 1.5rem 0;
+  list-style: none;
+}
+
+.checklist li {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  background: #1e293b;
+  border-radius: 8px;
+  border-left: 3px solid #4fc3f7;
+}
+
+.checklist i {
+  color: #4fc3f7;
+  margin-right: 0.8rem;
+}
+
+.checklist code {
+  background: #334155;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fbbf24;
+}
+
+button {
+  padding: 0.8rem 1.5rem;
+  background: #334155;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: #4fc3f7;
+  color: #0f172a;
+  border-color: #4fc3f7;
+}
+
+.hidden {
+  display: none;
+}
+
+.fake-email {
+  background: #0f172a;
+  border: 1px solid #ef4444;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+
+.fake-email a {
+  color: #ef4444;
+  text-decoration: underline;
+}
+
+.warning {
+  color: #fbbf24;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+#quizBox {
+  background: #0f172a;
+  padding: 2.5rem;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid #334155;
+}
+
+.quiz-buttons {
+  margin: 1.5rem 0;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quiz-buttons button {
+  min-width: 140px;
+}
+
+#quizResult {
+  font-weight: 700;
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+footer {
+  background: #020617;
+  color: #64748b;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid #1e293b;
+}
+
+@media (max-width: 768px) {
+  nav ul { gap: 1rem; }
+ .hero-content h2 { font-size: 2rem; }
+ .card-container { flex-direction: column; }
+}
+</style>
+  <header>
+    <nav>
+      <h1>PhishGuard</h1>
+      <ul>
+        <li><a href="#what">What is Phishing</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#identify">Spot It</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#Email">Email</a></li>
+        <li><a href="#URL Detectoe">URL Detectoe</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  
+  <section class="hero">
+    <h2>Don't Take the Bait</h2>
+    <p>Learn how phishing attacks work and how to protect yourself online.</p>
+    <button onclick="scrollToSection('what')">Start Learning</button>
+  </section>
+
+  <section id="what" class="content">
+    <h2>What is a Phishing Attack?</h2>
+    <p>
+      Phishing is a type of cyber attack where attackers impersonate trusted entities
+      like banks, companies, or friends to trick you into revealing sensitive info
+      like passwords, OTPs, or credit card numbers.
+    </p>
+    <div class="card-container">
+      <div class="card">
+        <h3>Goal</h3>
+        <p>Steal credentials, money, or install malware</p>
+      </div>
+      <div class="card">
+        <h3>Method</h3>
+        <p>Fake emails, SMS, websites, or social media messages</p>
+      </div>
+      <div class="card">
+        <h3>Target</h3>
+        <p>Anyone — individuals, employees, companies</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="types" class="content alt">
+    <h2>Common Types of Phishing</h2>
+    <div class="grid">
+      <div class="type-card">
+        <h3>Email Phishing</h3>
+        <p>Fake emails that look like they’re from your bank, Amazon, etc. Ask you to “verify account”.</p>
+      </div>
+      <div class="type-card">
+        <h3>Spear Phishing</h3>
+        <p>Targeted attacks using your name, job, or personal details to seem legit.</p>
+      </div>
+      <div class="type-card">
+        <h3>Smishing</h3>
+        <p>Phishing via SMS. “Your package is delayed. Click here” with malicious link.</p>
+      </div>
+      <div class="type-card">
+        <h3>Vishing</h3>
+        <p>Voice phishing — fake calls pretending to be from tech support or bank.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="identify" class="content">
+    <h2>How to Spot a Phishing Attempt</h2>
+    <ul class="checklist">
+      <li>Check the sender email: <code>support@amaz0n.com</code> instead of <code>amazon.com</code></li>
+      <li>Urgent or threatening language: “Act now or account closed!”</li>
+      <li>Suspicious links: Hover to see real URL before clicking</li>
+      <li>Grammar mistakes and generic greetings like “Dear User”</li>
+      <li>Unexpected attachments you didn’t ask for</li>
+    </ul>
+    <button onclick="showExample()">Show Fake Email Example</button>
+    <div id="emailExample" class="hidden">
+      <div class="fake-email">
+        <p><strong>From:</strong> security@paypaI.com</p>
+        <p><strong>Subject:</strong> Urgent: Your Account Has Been Limited!</p>
+        <p>Dear Customer, we detected unusual activity. <a href="#">Click here</a> to verify now or your account will be closed in 24 hours.</p>
+      </div>
+      <p class="warning">⚠️ Red flags: PaypaI with capital i, urgency, generic greeting</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="content alt">
+    <h2>Quick Quiz: Real or Phishing?</h2>
+    <div id="quizBox">
+      <p id="quizQuestion">Loading...</p>
+      <div class="quiz-buttons">
+        <button onclick="checkAnswer('real')">Real</button>
+        <button onclick="checkAnswer('phish')">Phishing</button>
+      </div>
+      <p id="quizResult"></p>
+      <button onclick="nextQuestion()">Next Question</button>
+    </div>
+  </section>
+
+   <!-- URL DETECTOR -->
+<section>
+<h2 class="section-title"> URL Detector</h2>
+
+<div class="glass-box">
+<input id="urlInput" placeholder="Enter URL..." style="width:80%;padding:15px;">
+<br><br>
+<button class="cyber-btn" onclick="detectPhishing()">Analyze</button>
+<h3 id="urlResult">Waiting...</h3>
+</div>
+</section>
+
+<!-- EMAIL -->
+<section>
+<h2 class="section-title">Email</h2>
+
+<div class="glass-box">
+<textarea id="emailInput" style="width:90%;height:150px;"></textarea>
+<br><br>
+<button class="cyber-btn" onclick="analyzeEmail()">Analyze</button>
+<h3 id="emailResult">No Analysis</h3>
+</div>
+</section>
+  <footer>
+    <p>PhishGuard 2026 | Educational purpose only. Stay safe online.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
